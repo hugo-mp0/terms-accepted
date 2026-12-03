@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms Accepted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly app on the surface, cold surveillance report underneath
+   IDEA: a phone sign-up flow, then the data broker's file on you
+   PICTURE: the phone itself, centered; later the dossier fills the page
+   COLOUR and TYPE: deep teal field, coral app accent, red stamp; Nunito app, Courier Prime report
+   LAYOUT: modest title over the phone; report is one calm column of sections */
+:root{color-scheme:light dark;--field:light-dark(#0f4c5c,#072a32);--onf:#eaf6f7;--coral:#ff5a3c;--ink:#1d1d1f;--soft:#fff1ec;--mut:#6b6b70;
+--paper:light-dark(#ffffff,#141414);--pink:light-dark(#1a1a1a,#ececec);--red:light-dark(#c8231b,#ff6a5c);--line:light-dark(#d9d9d9,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--onf);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#stage{display:flex;flex-direction:column;align-items:center;padding:24px 16px 32px;min-height:100vh}
+#stage h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance;text-align:center}
+.intro{margin:0 0 18px;max-width:440px;text-align:center;opacity:.9}
+.phone{width:min(390px,100%);height:min(760px,calc(100vh - 150px));min-height:620px;background:#111;border-radius:46px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #333;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;color:#ddd;font-size:13px;font-weight:700;padding:4px 22px 6px}
+.up{opacity:.55;font-variant-numeric:tabular-nums}
+#scr{flex:1;background:#fff;color:var(--ink);border-radius:36px;overflow:auto;display:flex;flex-direction:column;color-scheme:light}
+#scr>*{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#scr>*{animation:none}}
+.note{font-size:13px;opacity:.75;margin:14px 0 0;text-align:center;max-width:390px}
+.pad{padding:22px 22px}.grow{flex:1}.center{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.foot{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+h3{font-size:24px;line-height:1.15;margin:8px 0 8px;font-weight:900}
+.muted{color:var(--mut);margin:0 0 8px}.sm{font-size:14px}.tiny{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}
+.kick{font-size:13px;font-weight:800;color:var(--coral);margin:0}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid #0f4c5c;outline-offset:2px}
+.cta{width:100%;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:900;font-size:17px;padding:14px;box-shadow:0 6px 0 #d23e22}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #d23e22}
+.cta.alt{background:var(--soft);color:var(--coral);box-shadow:none}
+.link{border:0;background:none;color:#a7a7ad;font-size:13px;text-decoration:underline;padding:6px}
+.ghost{border:0;background:none;color:#9a9aa0;font-size:13px;padding:6px}
+.brand{font-size:44px;font-weight:900;letter-spacing:-.02em;color:var(--coral);margin:12px 0 4px}
+.dim{background:linear-gradient(#fff1ec,#ffd9cd)}
+.sheet{padding:22px;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.12);background:#fff}
+.sheet p{font-size:14px;color:var(--mut)}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee;font-weight:700}
+.tog small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tog input,.chk input{width:22px;height:22px;accent-color:var(--coral);flex:none}
+.fld{display:block;font-weight:700;font-size:14px;margin:0 0 12px}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:11px 14px;border:2px solid #eee;border-radius:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;border:2px solid #f0e6e2;background:#fff;border-radius:16px;padding:12px 16px;margin:0 0 10px;font-weight:700;font-size:16px}
+.opt:hover{border-color:var(--coral)}
+.ico{width:92px;height:92px;border-radius:30px;background:var(--soft);display:grid;place-items:center;margin-bottom:10px}
+.terms{height:300px;overflow:auto;border:2px solid #eee;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:#555}
+.terms p{margin:0 0 10px}
+.card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--soft);margin:0 0 10px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+.card b{display:block}.card span{font-size:13px;color:var(--mut)}
+.push{background:#f3f3f5;border-radius:18px;padding:14px;text-align:left;width:100%;margin:18px 0}
+.push b{font-size:13px}
+/* report */
+#rep{display:none;background:var(--paper);color:var(--pink);font-family:"Courier Prime",ui-monospace,monospace;min-height:100vh}
+#rep .wrap{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:700;padding:4px 10px;transform:rotate(-2deg);margin:0 0 18px}
+#rep h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+#rep h2{font-size:22px;margin:40px 0 12px;border-bottom:2px solid var(--pink);padding-bottom:6px}
+.lead{font-size:18px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 0}
+.stats div{background:var(--paper);padding:14px}.stats b{display:block;font-size:clamp(28px,5vw,40px);line-height:1}.stats span{font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row small{color:var(--red);font-weight:700;white-space:nowrap}.row i{font-style:normal;opacity:.7;font-size:14px}
+.buy{border:2px solid var(--pink);padding:14px 16px;margin:0 0 12px}
+.buy b{font-size:18px}.buy p{margin:4px 0 0}.buy .out{color:var(--red);font-weight:700}
+#rep ul{padding-left:20px}#rep li{margin:0 0 8px}
+#rep a{color:var(--red)}
+.again{font:700 17px "Courier Prime",monospace;background:var(--pink);color:var(--paper);border:0;padding:14px 22px;margin:20px 0}
+.fine{font-size:13px;opacity:.75;margin-top:40px}
+@media(max-width:600px){#stage{padding:14px 0 20px}#stage h1{font-size:30px}.intro{padding:0 16px}
+.phone{border-radius:0;padding:0;height:calc(100svh - 120px);min-height:560px;box-shadow:none;background:#fff}.sb{display:none}#scr{border-radius:0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1>Terms Accepted</h1>
+  <p class="intro">Sign up for Glimmer, a free app, the way you normally would.</p>
+  <div class="phone">
+    <div class="sb"><span>9:41</span><span class="up" title="data sent">&uarr; <b id="up">0</b></span></div>
+    <div id="scr"></div>
+  </div>
+  <p class="note">This is a game. Glimmer is made up, and nothing you type leaves your browser.</p>
+</main>
+<section id="rep"></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;
+const reset=()=>{S={name:'',age:null,acc:0,dec:0,data:[],f:{},q:{},qi:0};tick()};
+const tick=()=>{$('#up').textContent=S.data.length};
+const add=(label,src,anyway)=>{S.data.push({label,src,anyway:!!anyway});tick()};
+const yes=()=>{S.acc++};const no=()=>{S.dec++};
+const q=k=>S.q[k]??-1;
+
+const logo=`<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ff5a3c"/><path d="M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg>`;
+const pin=`<svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#ff5a3c"/></svg>`;
+const ppl=`<svg width="50" height="46" viewBox="0 0 26 24"><circle cx="9" cy="7" r="4" fill="#ff5a3c"/><circle cx="18" cy="8" r="3.2" fill="#ffab9a"/><path d="M1 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#ff5a3c"/><path d="M15 21c0-2.7-.9-4.6-2.3-5.8.9-.5 2-.8 3.3-.8 3.9 0 7 2.2 7 6.6z" fill="#ffab9a"/></svg>`;
+const bell=`<svg width="44" height="46" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z" fill="#ff5a3c"/></svg>`;
+const heart=`<svg width="46" height="46" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5a3c"/><path d="M5 12h4l1.5-3 2.5 6 1.5-3H19" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`;
+
+const T=[['Personalized ads'],['Ad measurement'],['Share data with partners'],['Precise location for ads'],['Legitimate interest (412 vendors)',1]];
+const Q=[
+ {k:'sleep',l:'Sleep schedule',q:'When do you usually fall asleep?',o:['Before 11','11 to 1','After 1','What\'s sleep?']},
+ {k:'money',l:'Money situation',q:'How\'s your money looking this month?',o:['Doing fine','A little tight','Please don\'t ask']},
+ {k:'wknd',l:'Hobbies',q:'Pick your perfect Saturday.',o:['Gym and brunch','Going out','Gaming all day','Catching up on homework']},
+ {k:'mood',l:'Mood',q:'Be honest, how have you been feeling lately?',o:['Pretty good','Stressed','Kind of lonely','Just tired']}];
+const vibe=()=>(q('sleep')>=2?'Night Owl ':'Sunrise ')+(['Adventurer','Free Spirit','Homebody','Scholar'][q('wknd')]||'Mystery');
+
+const perm=(icon,title,text,a,b,bLabel,alt)=>`<div class="pad grow center"><div class="ico">${icon}</div><h3>${title}</h3><p class="muted">${text}</p></div>
+<div class="pad foot">${a}${alt||''}<button class="link" data-a="${b}">${bLabel}</button></div>`;
+
+const V={
+ splash:()=>`<div class="pad grow center">${logo}<div class="brand">glimmer</div><p class="muted">Find your people nearby.<br>Free forever.</p></div>
+  <div class="pad foot"><button class="cta" data-a="start">Get started</button><p class="tiny">By continuing, you agree to our Terms and Privacy Policy.</p></div>`,
+ cookies:()=>`<div class="grow dim center">${logo}</div><div class="sheet"><h3>We value your privacy</h3>
+  <p>We and our <u>412 partners</u> use cookies and similar technologies to give you the best experience, personalize ads and content, and measure performance.</p>
+  <div class="foot"><button class="cta" data-a="ckAll">Accept all</button><button class="ghost" data-a="ckMan">Manage choices</button></div></div>`,
+ manage:()=>`<div class="pad"><h3>Privacy choices</h3><p class="muted sm">Your choices matter to us.</p>
+  ${T.map((t,i)=>`<label class="tog"><span>${t[0]}${t[1]?'<small>Required for our business</small>':''}</span><input type="checkbox" id="t${i}" checked ${t[1]?'disabled':''}></label>`).join('')}</div>
+  <div class="pad foot"><button class="cta" data-a="ckAll">Accept all</button><button class="ghost" data-a="ckSave">Confirm my choices</button></div>`,
+ signup:()=>`<div class="pad"><h3>Create your account</h3><form id="su">
+  <label class="fld">First name<input id="nm" autocomplete="off" maxlength="30"></label>
+  <label class="fld">Birthday<input id="bd" type="date"></label>
+  <label class="fld">Email<input id="em" type="email" autocomplete="off" maxlength="60"></label>
+  <label class="chk"><input type="checkbox" id="c1" checked>Send me offers from Glimmer partners</label>
+  <label class="chk"><input type="checkbox" id="c2" checked>Use my activity to improve Glimmer and partner services</label>
+  <button class="cta" type="submit">Continue</button></form></div>`,
+ loc:()=>perm(pin,'See who\'s around you','Glimmer uses your location to show you people and events nearby.',
+  '<button class="cta" data-a="locAlways">Allow all the time</button>','locNo','Don\'t allow','<button class="cta alt" data-a="locUse">Allow while using the app</button>'),
+ locNag:()=>perm(pin,'Are you sure?','Without location, Glimmer can\'t show you anyone nearby. Most people turn this on.',
+  '<button class="cta" data-a="locUse">Turn on location</button>','locNo2','No thanks, I don\'t want to meet anyone'),
+ contacts:()=>perm(ppl,'Find your friends','See which of your contacts are already on Glimmer.','<button class="cta" data-a="conYes">Sync contacts</button>','conNo','Skip'),
+ notif:()=>perm(bell,'Don\'t miss a thing','Get notified when someone nearby likes your profile.','<button class="cta" data-a="nYes">Allow notifications</button>','nNo','Not now'),
+ notif2:()=>perm(bell,'Still want to miss out?','People who turn on notifications get 3x more matches.','<button class="cta" data-a="n2Yes">Turn on notifications</button>','n2No','Not now'),
+ quiz:()=>{const x=Q[S.qi];return `<div class="pad"><p class="kick">Which Glimmer vibe are you? &middot; ${S.qi+1} of 4</p><h3>${x.q}</h3>
+  ${x.o.map((o,j)=>`<button class="opt" data-a="qAns" data-j="${j}">${o}</button>`).join('')}</div>
+  <div class="pad foot"><button class="link" data-a="qSkip">Skip quiz</button></div>`},
+ vibe:()=>`<div class="pad grow center">${logo}<p class="kick" style="margin-top:14px">Your vibe</p><h3>You're a ${vibe()}!</h3><p class="muted">We'll use this to find people on your wavelength.</p></div>
+  <div class="pad foot"><button class="cta" data-a="toBand">Continue</button></div>`,
+ band:()=>perm(heart,'Level up your vibe','Connect your fitness band to unlock your Glimmer Vibe Score and match with people who share your rhythm.',
+  '<button class="cta" data-a="bYes">Connect fitness band</button>','bNo','Maybe later'),
+ terms:()=>`<div class="pad"><h3>One last thing</h3><p class="muted sm">Please review our Terms of Service.</p><div class="terms" tabindex="0">
+  <p><b>1. Welcome.</b> These Terms govern your use of Glimmer and any related services, features, partners and successors.</p>
+  <p><b>2. Your content.</b> You grant Glimmer a worldwide, perpetual, royalty-free, transferable license to use, copy, modify and distribute any content you post or upload.</p>
+  <p><b>3. Information we collect.</b> We collect information you give us, information from your device, and information about you from third parties, including other users who share their contacts with us.</p>
+  <p><b>4. Inferences.</b> We may use your information to make inferences about your interests, habits, health, finances, relationships and personality.</p>
+  <p><b>5. Retention.</b> We keep information for as long as needed for our business purposes.</p>
+  <p><b>6. Legitimate interest.</b> Turning off some features may not stop collection that we or our partners consider necessary or in our legitimate interest.</p>
+  <p><b>7.3. Sharing.</b> We may share or sell information, including inferences, with partners, including advertisers, insurers, lenders and screening services.</p>
+  <p><b>9. Changes.</b> We may change these Terms at any time. Continued use of Glimmer means you accept the changes.</p>
+  <p><b>12. Disputes.</b> You agree to resolve disputes through individual arbitration and waive your right to join a class action.</p>
+  <p><b>13. Everything else.</b> If any part of these Terms is found unenforceable, the rest stays in effect.</p></div></div>
+  <div class="pad foot"><button class="cta" data-a="tYes">I agree</button><button class="link" data-a="tNo">I don't agree</button></div>`,
+ tno:()=>`<div class="pad grow center"><h3>You can't use Glimmer without agreeing to the Terms.</h3><p class="muted">Our Terms help keep the community safe.</p></div>
+  <div class="pad foot"><button class="cta" data-a="toTerms">Review terms</button></div>`,
+ feed:()=>`<div class="pad"><p class="kick">Nearby now</p><h3>Welcome${S.name?', '+esc(S.name):''}!</h3><p class="muted sm">3 people near you are online.</p>
+  ${[['J','Jordan','0.4 mi','#ff5a3c'],['M','Maya','0.9 mi','#0f4c5c'],['D','Dev','1.2 mi','#e0a100']].map(p=>`<div class="card"><div class="av" style="background:${p[3]}">${p[0]}</div><div><b>${p[1]}</b><span>${p[2]} away &middot; also a ${esc(vibe())}</span></div></div>`).join('')}</div>
+  <div class="pad foot"><button class="cta" data-a="week">Use Glimmer for a week</button></div>`,
+ later:()=>`<div class="pad grow center"><p class="kick">7 days later</p><h3>You've been using Glimmer every day.</h3>
+  <div class="push"><b>GLIMMER &middot; now</b><br>Your weekly report is ready. See what makes you, you.</div></div>
+  <div class="pad foot"><button class="cta" data-a="reveal">Open report</button></div>`
+};
+
+const go=id=>{const s=$('#scr');s.innerHTML=V[id]();s.scrollTop=0};
+
+const A={
+ start:()=>go('cookies'),
+ ckMan:()=>go('manage'),
+ ckAll:()=>{yes();add('Device fingerprint and browser details','cookie banner');add('Browsing history from 412 partner sites','cookie banner');add('Advertising ID','cookie banner');add('Location for ads','cookie banner');go('signup')},
+ ckSave:()=>{let on=0;T.slice(0,4).forEach((t,i)=>{if($('#t'+i).checked){on++;add(t[0]+' data','privacy choices')}else no()});
+  if(on)yes();add('Device fingerprint ("strictly necessary")','privacy choices',true);add('Data shared with 412 vendors under "legitimate interest"','privacy choices',true);go('signup')},
+ locAlways:()=>{yes();S.f.loc=2;add('Precise location, 24/7','location');go('contacts')},
+ locUse:()=>{yes();S.f.loc=1;add('Precise location while the app is open','location');go('contacts')},
+ locNo:()=>go('locNag'),
+ locNo2:()=>{no();S.f.loc=0;add('Approximate location (from your IP address)','location',true);go('contacts')},
+ conYes:()=>{yes();S.f.con=1;add('Your contacts: 312 names, numbers and birthdays','contacts');go('notif')},
+ conNo:()=>{no();S.f.con=0;add('Your name, number and birthday (from 14 friends who synced their contacts)','contacts',true);go('notif')},
+ nYes:()=>{yes();add('When you open notifications (your daily schedule)','notifications');go('quiz')},
+ nNo:()=>{no();S.f.nag=1;go('quiz')},
+ n2Yes:()=>{yes();add('When you open notifications (your daily schedule)','notifications');go('feed')},
+ n2No:()=>{no();go('feed')},
+ qAns:b=>{const x=Q[S.qi],j=+b.dataset.j;S.q[x.k]=j;add(x.l+': '+x.o[j],'personality quiz');S.qi++;go(S.qi<Q.length?'quiz':'vibe')},
+ qSkip:()=>{no();go('band')},
+ toBand:()=>go('band'),
+ bYes:()=>{yes();S.f.band=1;add('Heart rate, sleep and step data','fitness band');go('terms')},
+ bNo:()=>{no();go('terms')},
+ tYes:()=>{yes();add('Permission to sell all of the above (Terms §7.3)','terms of service');go(S.f.nag?'notif2':'feed')},
+ tNo:()=>{if(!S.f.tno){no();S.f.tno=1}go('tno')},
+ toTerms:()=>go('terms'),
+ week:()=>{add('How long you look at each profile','using the app',true);add('Messages you typed and then deleted','using the app',true);add('Battery level and charging times (helps guess when you sleep)','using the app',true);go('later')},
+ reveal:()=>report(),
+ again:()=>{$('#rep').style.display='none';$('#stage').style.display='flex';reset();go('splash');window.scrollTo(0,0)}
+};
+
+const signup=()=>{yes();const n=$('#nm').value.trim(),b=$('#bd').value,e=$('#em').value.trim();
+ if(n){S.name=n;add('First name: '+n,'sign-up')}
+ if(b){const d=new Date(b),t=new Date();let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;if(a>=0&&a<120){S.age=a;add('Birthday and age ('+a+')','sign-up')}}
+ if(e)add('Email address','sign-up');
+ if($('#c1').checked)add('Permission for partner marketing','pre-checked box');else no();
+ if($('#c2').checked)add('Permission to use your activity for "partner services"','pre-checked box');else no();
+ go('loc')};
+
+const report=()=>{
+ const n=S.data.length,any=S.data.filter(d=>d.anyway).length,id=Math.floor(10000+Math.random()*89999);
+ const inf=[];
+ if(S.age!=null)inf.push(S.age>=17&&S.age<=24?['Probably a college student','your age ('+S.age+')'+(q('wknd')===3?' and your Saturdays spent on homework':'')]:['Age group: '+(S.age<17?'minor':S.age<35?'young adult':'adult'),'your birthday']);
+ else inf.push(['Probably 18 to 24','guessed from your friends\' birthdays and the apps on your phone']);
+ if(q('sleep')>=2)inf.push(['Night owl with an irregular schedule','the quiz and your battery charging times']);
+ if(S.f.band)inf.push(['Resting heart rate above average for your age','your fitness band']);
+ if(q('money')>=1)inf.push(['Short on money and likely to respond to loan and "buy now, pay later" offers','the quiz']);
+ if(q('mood')===1)inf.push(['Possibly anxious; flagged as a "wellness risk"','the quiz']);
+ if(q('mood')===2)inf.push(['Lonely, so likely to spend more time (and money) in the app','the quiz']);
+ if(q('mood')===3)inf.push(['Possibly overworked or depressed','the quiz']);
+ inf.push(S.f.loc===2?['Your home address and daily routine','where your phone sits every night and where it goes every day']:S.f.loc===1?['Where you live, study and hang out','your location while using the app']:['Your neighborhood','your IP address and your friends\' check-ins']);
+ inf.push(S.f.con?['Who your closest friends and family are','your contacts']:['Who your closest friends are','14 friends\' contact lists']);
+ const tag=[S.age!=null&&S.age>24?'Adult':'Young Adult',q('money')>=1?'Budget-Stretched':'Spender',q('sleep')>=2?'Night Owl':'Early Riser'].join(', ');
+ inf.push(['Ad label: "'+tag+'"','everything above']);
+ const pct=4+(q('sleep')>=2?4:0)+(S.f.band?3:0)+(q('mood')>=1?3:0);
+ const score=78-(q('sleep')>=2?9:0)-(q('money')>=1?8:0)-(S.f.loc===0?5:0);
+ const buy=[
+  ['Brightline Insurance','Health insurance pricing model','Quoted you a health plan '+pct+'% higher than average'],
+  ['QuickCash Lending','Online loans',q('money')>=1?'Showed you 11 payday-loan ads this week, mostly after midnight':'Added you to a "pre-approved" credit card mailing list'],
+  ['HomeCheck','Tenant screening for landlords','Gave you a "renter stability score" of '+score+'/100'+(S.f.loc===0?', using your friends\' location data instead of yours':'')],
+  ['Campus Insight','Student analytics sold to colleges',(q('mood')>=1||q('sleep')>=2)?'Flagged you as "at risk of dropping out"':'Labeled you "low engagement"'],
+  ['412 ad partners','Real-time ad auctions','Auctioned your profile about 1,900 times']];
+ const pats=['"Accept all" was a big bright button. Saying no was small gray text.','Two boxes on the sign-up form were already checked for you.','Turning things off took extra screens, and one toggle couldn\'t be turned off at all.','Saying no to location got a guilt trip: "I don\'t want to meet anyone."','Saying no to notifications just meant being asked again later.','The terms had no real "no." Disagreeing sent you back to the terms.','The "fun" quiz was really asking about your sleep, money and mental health.','Saying no didn\'t stop collection. Your IP address and other people\'s choices filled in the gaps.'];
+ const lead=S.dec>=S.acc?`You said no ${S.dec} times. Glimmer still has ${n} pieces of data on you.`:`You clicked accept ${S.acc} times. Here's what that added up to.`;
+ $('#rep').innerHTML=`<div class="wrap">
+  <p class="stamp">Confidential &middot; partners only</p>
+  <h1>Profile GL-${id}${S.name?': '+esc(S.name):''}</h1>
+  <p class="lead">${lead}</p>
+  <div class="stats"><div><b>${S.acc}</b><span>times you accepted</span></div><div><b>${S.dec}</b><span>times you said no</span></div><div><b>${n}</b><span>pieces of data collected</span></div><div><b>${any}</b><span>collected after you said no</span></div></div>
+  <h2>What Glimmer collected</h2>
+  ${S.data.map(d=>`<div class="row"><span>${esc(d.label)} <i>&middot; ${esc(d.src)}</i></span>${d.anyway?'<small>after you said no</small>':''}</div>`).join('')}
+  <h2>What Glimmer guessed about you</h2>
+  ${inf.map(i=>`<div class="row"><span>${esc(i[0])} <i>&middot; from ${esc(i[1])}</i></span></div>`).join('')}
+  <h2>Who bought it</h2>
+  ${buy.map(b=>`<div class="buy"><b>${b[0]}</b> &middot; ${b[1]}<p class="out">${esc(b[2])}</p></div>`).join('')}
+  <h2>What the app did to get your yes</h2>
+  <ul>${pats.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <p>These tricks are called <b>dark patterns</b>: design choices that make "yes" easy and "no" annoying, confusing or impossible. Real apps use every one of them.</p>
+  <h2>Why I made this</h2>
+  <p>Most privacy advice says it's up to you: read the terms, say no, change your settings. I wanted to show how hard that is when an app is built to wear you down, and how your data gets collected anyway through other people and through things you never clicked. Like the <i>Digitally Literate</i> newsletter <a href="https://digitallyliterate.substack.com/p/attack-or-outage">"Attack or Outage?"</a> argues, keeping people safe online can't just be left to individuals.</p>
+  <button class="again" data-a="again">Play again and try saying no to everything</button>
+  <p class="fine">Glimmer and every company in this report are made up. Nothing you entered left your browser. Made by Hugo Manrique-Pinell for DGST 101, Fall 2026.</p></div>`;
+ $('#stage').style.display='none';$('#rep').style.display='block';window.scrollTo(0,0)};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+$('#scr').addEventListener('submit',e=>{e.preventDefault();signup()});
+reset();go('splash');
+}
+</script>
+</body>
+</html>
